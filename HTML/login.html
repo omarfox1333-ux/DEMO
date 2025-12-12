@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | منصة Flex التعليمية</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="full-screen-container">
+        <!-- رأس الصفحة -->
+        <header class="header">
+            <div class="header-content">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="logo-container">
+                    <h1 class="logo">Flex</h1>
+                    <span class="logo-subtitle">منصة تعليمية</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- قسم الترحيب -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h2>مرحباً بكم في <span class="highlight">Flex</span></h2>
+                    <p class="welcome-text">منصة تعليمية متخصصة تقدم لكم تجربة تعليمية مرنة ومتكاملة تحت إشراف المعلم <strong>محمد فواد</strong>، لتحقيق أقصى استفادة من قدراتكم التعليمية في بيئة تفاعلية حديثة.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>معلم متخصص</h3>
+                                <p>تحت إشراف المعلم <strong>محمد فواد</strong> ذو الخبرة التعليمية العالية</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>تعليم مرن</h3>
+                                <p>تعلم بالطريقة التي تناسبك في الوقت المناسب لك</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>متابعة الأداء</h3>
+                                <p>تقارير دورية لمتابعة تقدمك التعليمي</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم النماذج -->
+            <div class="form-container">
+                <!-- رسائل التنبيه -->
+                <div class="alerts-container" id="alertsContainer"></div>
+                
+                <!-- نموذج تسجيل الدخول -->
+                <div class="login-form active" id="loginForm">
+                    <div class="form-header">
+                        <h2 class="form-title">تسجيل الدخول</h2>
+                        <p class="form-subtitle">أدخل بياناتك للوصول إلى حسابك</p>
+                    </div>
+                    <form id="login">
+                        <div class="input-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                رقم الهاتف
+                            </label>
+                            <input type="number" id="phone" name="phone" placeholder=" " required>
+                            <div class="input-hint">يجب أن يكون الرقم بين 11-12 رقم</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                كلمة المرور
+                            </label>
+                            <div class="password-input-container">
+                                <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required>
+                                <button type="button" class="show-password" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="input-hint">يجب أن تكون كلمة المرور 8 أحرف على الأقل</div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                تذكرني
+                            </label>
+                            <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                        </div>
+                        
+                        <button type="submit" class="btn submit-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            تسجيل الدخول
+                        </button>
+                    </form>
+                    
+                    <div class="form-divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <p>ليس لديك حساب؟ <button class="btn-text" id="showRegisterForm">أنشئ حساب جديد</button></p>
+                    </div>
+                </div>
+                
+                <!-- نموذج إنشاء حساب -->
+                <div class="register-form" id="registerForm">
+                    <div class="form-header">
+                        <h2 class="form-title">إنشاء حساب جديد</h2>
+                        <p class="form-subtitle">انضم إلى منصة Flex التعليمية مع المعلم محمد فواد</p>
+                    </div>
+                    <form id="register">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="firstName">
+                                    <i class="fas fa-user"></i>
+                                    الاسم الأول
+                                </label>
+                                <input type="text" id="firstName" name="firstName" placeholder="أدخل الاسم الأول" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="fatherName">
+                                    <i class="fas fa-user-friends"></i>
+                                    اسم الأب
+                                </label>
+                                <input type="text" id="fatherName" name="fatherName" placeholder="أدخل اسم الأب" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="grandfatherName">
+                                    <i class="fas fa-user-tie"></i>
+                                    اسم الجد
+                                </label>
+                                <input type="text" id="grandfatherName" name="grandfatherName" placeholder="أدخل اسم الجد" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="fullName">
+                                    <i class="fas fa-id-card"></i>
+                                    الاسم الكامل
+                                </label>
+                                <input type="text" id="fullName" name="fullName" placeholder="سيتم ملؤه تلقائياً" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="registerPhone">
+                                <i class="fas fa-mobile-alt"></i>
+                                رقم الهاتف
+                            </label>
+                            <input type="tel" id="registerPhone" name="registerPhone" placeholder="مثال: 01000000000" required>
+                            <div class="input-hint">يجب أن يكون الرقم بين 11-12 رقم</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="guardianPhone">
+                                <i class="fas fa-user-shield"></i>
+                                رقم هاتف ولي الأمر
+                            </label>
+                            <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="مثال: 01000000000" required>
+                            <div class="input-hint">يجب أن يكون الرقم بين 11-12 رقم</div>
+                        </div>
+                        
+
+       <div class="input-group">
+                            <label for="guardianPhone">
+                              
+                              Gmail
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="@gmail.com" required>
+                            <div class="input-hint">@gmail.com</div>
+                        </div>
+
+
+
+
+                        <div class="input-group">
+                            <label for="registerPassword">
+                                <i class="fas fa-lock"></i>
+                                كلمة المرور
+                            </label>
+                            <div class="password-input-container">
+                                <input type="password" id="registerPassword" name="registerPassword" placeholder="أدخل كلمة المرور" required>
+                                <button type="button" class="show-password" id="toggleRegisterPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength-container">
+                                <div class="password-strength-bar">
+                                    <div class="password-strength-fill" id="passwordStrengthFill"></div>
+                                </div>
+                                <div class="password-strength-text" id="passwordStrengthText">قوة كلمة المرور: ضعيفة</div>
+                            </div>
+                            <div class="input-hint">يجب أن تكون كلمة المرور 8 أحرف على الأقل وتحتوي على أرقام وحروف</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="confirmPassword">
+                                <i class="fas fa-lock"></i>
+                                تأكيد كلمة المرور
+                            </label>
+                            <div class="password-input-container">
+                                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                                <button type="button" class="show-password" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="grade">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    الصف الدراسي
+                                </label>
+                                <select id="grade" name="grade" required>
+                                    <option value="">اختر الصف الدراسي</option>
+                                    <option value="first_secondary">أول ثانوي</option>
+                                    <option value="second_secondary">ثاني ثانوي</option>
+                                    <option value="third_secondary">ثالث ثانوي</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="educationSystem">
+                                    <i class="fas fa-laptop-house"></i>
+                                    نظام التعليم
+                                </label>
+                                <select id="educationSystem" name="educationSystem" required>
+                                    <option value="">اختر نظام التعليم</option>
+                                    <option value="center">سنتر</option>
+                                    <option value="online">أونلاين</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-agreement">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="termsAgreement" required>
+                                <span class="checkmark"></span>
+                                أوافق على <a href="#" class="terms-link">الشروط والأحكام</a> و <a href="#" class="terms-link">سياسة الخصوصية</a>
+                            </label>
+                        </div>
+                        
+                        <div class="form-buttons">
+                            <button type="submit" class="btn submit-btn">
+                                <i class="fas fa-user-plus"></i>
+                                إنشاء حساب
+                            </button>
+                            <button type="button" class="btn secondary-btn" id="showLoginForm">
+                                <i class="fas fa-sign-in-alt"></i>
+                                لديك حساب؟ سجل الدخول
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+        
+        <!-- تذييل الصفحة -->
+        <footer class="footer">
+            <p>© 2023 منصة Flex التعليمية. جميع الحقوق محفوظة.</p>
+            <div class="footer-links">
+                <a href="#">الشروط والأحكام</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../JAVA SCRIPT/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الطالب | منصة المعلم محمد فواد</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/student.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Video.js for video player -->
+    <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
+    
+    <style>
+        /* إضافة أنماط إضافية */
+        .video-actions .btn-primary,
+        .video-actions .code-btn,
+        .video-actions .watch-btn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1) !important;
+        }
+        
+        .pressing {
+            animation: buttonPress 0.2s ease !important;
+        }
+        
+        @keyframes buttonPress {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+    <div class="ios-loader">
+        <!-- الدائرة فقط -->
+        <div class="ios-circular-progress">
+            <svg class="ios-circular" viewBox="0 0 100 100">
+                <!-- الخلفية الثابتة -->
+                <circle class="ios-track" cx="50" cy="50" r="45"></circle>
+                <!-- الجزء المتحرك -->
+                <circle class="ios-spinner" cx="50" cy="50" r="45"></circle>
+            </svg>
+        </div>
+        <!-- النص -->
+        <p class="ios-loading-text">جار التحميل</p>
+    </div>
+</div>
+
+    <div class="student-container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <!-- زر إغلاق للجوال -->
+            <button class="sidebar-close-btn" id="sidebarCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="avatar-container">
+                        <img id="userAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="صورة الطالب">
+                        <button class="change-avatar-btn" id="changeAvatarBtn">
+                            <i class="fas fa-camera"></i>
+                            <span class="change-text"></span>
+                        </button>
+                    </div>
+                    <h3 id="userName">مرحباً، محمد أحمد</h3>
+                    <p id="userGrade">الصف: أول ثانوي</p>
+                    <div class="user-level">
+                        <div class="level-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <span>المستوى 3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-video"></i>
+                        <span>المشاهدات: <span id="videosWatched">38</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>المفتوحة: <span id="videosPurchased">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <span>النقاط: <span id="userPoints"></span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="#profile" class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>الملف الشخصي</span>
+                </a>
+                <a href="#available-videos" class="nav-item" data-page="available-videos">
+                    <i class="fas fa-play-circle"></i>
+                    <span>الحصص المتاحة</span>
+                </a>
+                <a href="#purchased-videos" class="nav-item" data-page="purchased-videos">
+                  <i class="fa-sharp fa-solid fa-bag-shopping"></i>
+                    <span>الحصص المفتوحة</span>
+                </a>
+                <a href="#points" class="nav-item" data-page="points">
+                    <i class="fas fa-trophy"></i>
+                    <span>نظام النقاط</span>
+                </a>
+                <a href="#achievements" class="nav-item" data-page="achievements">
+                    <i class="fas fa-medal"></i>
+                    <span>الإنجازات</span>
+                </a>
+                <a href="#logout" class="nav-item logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- شريط العنوان العلوي -->
+            <header class="main-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">الرئيسية</h1>
+                <div class="header-actions">
+                    <button class="notifications-btn" id="notificationsBtn">
+                      <i class="fa-regular fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+                    <div class="header-user">
+                        <span id="headerUserName">محمد أحمد</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- المحتوى الديناميكي -->
+            <div class="content-wrapper" id="contentWrapper">
+                <!-- سيتم تحميل المحتوى هنا عبر JavaScript -->
+                <div class="initial-loading" id="initialLoading">
+                    <div class="loading-spinner-small">
+                        <div class="spinner-circle"></div>
+                        <div class="spinner-circle"></div>
+                        <div class="spinner-circle"></div>
+                    </div>
+                    <p>جاري تحميل البيانات...</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- الشريط السفلي للجوال -->
+        <nav class="mobile-bottom-nav fixed">
+            <div class="mobile-nav-items">
+                <a href="#dashboard" class="mobile-nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="#available-videos" class="mobile-nav-item" data-page="available-videos">
+                    <i class="fas fa-play-circle"></i>
+                    <span>الحصص</span>
+                </a>
+                <a href="#purchased-videos" class="mobile-nav-item" data-page="purchased-videos">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>المفتوحة</span>
+                </a>
+                <a href="#achievements" class="mobile-nav-item" data-page="achievements">
+                    <i class="fas fa-medal"></i>
+                    <span>الإنجازات</span>
+                </a>
+                <a href="#points" class="mobile-nav-item" data-page="points">
+                    <i class="fas fa-trophy"></i>
+                    <span>النقاط</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- نافذة تغيير الصورة الشخصية -->
+    <div class="avatar-modal" id="avatarModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeAvatarModal">&times;</button>
+            <h3><i class="fas fa-camera"></i> تغيير الصورة الشخصية</h3>
+            <p>اختر صورة جديدة للملف الشخصي</p>
+            
+            <div class="avatar-preview-container">
+                <div class="avatar-preview">
+                    <img id="avatarPreview" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="معاينة الصورة">
+                </div>
+            </div>
+            
+            <div class="avatar-upload">
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                <button class="btn-secondary btn-upload" id="selectAvatarBtn">
+                    <i class="fas fa-cloud-upload-alt"></i> اختر صورة من جهازك
+                </button>
+                <div class="avatar-requirements">
+                    <small><i class="fas fa-info-circle"></i> الحجم الأقصى: 2MB | الصيغ المقبولة: JPG, PNG, GIF</small>
+                </div>
+            </div>
+            
+            <div class="modal-buttons avatar-actions">
+                <button class="btn-primary" id="saveAvatarBtn">
+                    <i class="fas fa-save"></i> حفظ الصورة الجديدة
+                </button>
+                <button class="btn-secondary" id="cancelAvatarBtn">
+                    <i class="fas fa-times"></i> إلغاء التغيير
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+<div class="video-modal" id="videoModal">
+    <div class="modal-overlay"></div>
+    <div class="modal-container">
+        <!-- زر الإغلاق -->
+        <button class="modal-close-btn" id="closeVideoModal">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="modal-content-wrapper">
+            <!-- قسم مشغل الفيديو -->
+            <div class="video-player-section">
+                <div class="video-player-container" id="videoPlayerContainer">
+                    <!-- عنصر الفيديو الصحيح -->
+                    <div id="videoPlayer">
+                     
+                    </div>
+                    
+       
+              
+                    
+                    <!-- إحصائيات الفيديو -->
+                    <div class="video-stats-overlay" id="statsOverlay">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span id="videoViewsCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <span id="videoDurationText">0:00</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-calendar"></i>
+                                <span id="videoDateText">2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم معلومات الفيديو -->
+            <div class="video-info-section">
+                <div class="video-header">
+                    <div class="video-title-wrapper">
+                        <h1 id="detailedVideoTitle" class="video-main-title">
+                            عنوان الفيديو
+                        </h1>
+                        <div class="video-meta-header">
+                            <span class="video-category" id="videoCategory">
+                                <i class="fas fa-tag"></i>
+                                رياضيات
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-actions-header">
+                        <!-- يمكن إضافة أزرار إضافية هنا -->
+                    </div>
+                </div>
+                
+                <!-- معلومات المدرس -->
+                <div class="teacher-info-card">
+                    <div class="teacher-avatar">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                             alt="المعلم محمد فواد">
+                    </div>
+                    <div class="teacher-details">
+                        <h4>
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span id="videoTeacherName">المعلم محمد فواد</span>
+                        </h4>
+                        <p class="teacher-description">
+                            معلم رياضيات متخصص في المناهج الثانوية
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- وصف الفيديو -->
+                <div class="video-description-card">
+                    <h3>
+                        <i class="fas fa-align-right"></i>
+                        وصف الحصة
+                    </h3>
+                    <p id="videoDescription" class="description-text">
+                        وصف الفيديو سيظهر هنا...
+                    </p>
+                </div>
+                
+                <!-- تفاصيل الفيديو -->
+                <div class="video-details-grid">
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">المشاهدات</span>
+                            <span class="detail-value" id="detailedViews">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">المدة</span>
+                            <span class="detail-value" id="detailedDuration">0:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">تاريخ النشر</span>
+                            <span class="detail-value" id="detailedDate">2024-01-01</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-file-video"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">الجودة</span>
+                            <span class="detail-value">1080p</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نظام الحماية من التحميل -->
+                <div class="protection-system">
+                    <div class="protection-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>حماية الحصة التعليمية</h4>
+                    </div>
+                    <div class="protection-message">
+                        <p>
+                            <i class="fas fa-info-circle"></i>
+                            هذه الحصة محمية ضد التحميل غير المصرح به. يمكنك مشاهدة الفيديو مباشرة فقط.
+                        </p>
+                    </div>
+                    <div class="protection-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ban text-danger"></i>
+                            <span>منع التحميل</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-lock"></i>
+                            <span>تشفير الفيديو</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-fingerprint"></i>
+                            <span>حماية DRM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- نافذة إدخال الكود -->
+    <div class="code-modal" id="codeModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-key"></i> إدخال كود الحصة</h3>
+            <p class="modal-subtitle">أدخل الكود الذي حصلت عليه من المعلم لفتح جميع حصص صفك</p>
+            <input type="text" id="codeInput" placeholder="أدخل الكود هنا (مثال: GRADE11)" maxlength="20">
+            <div class="modal-buttons">
+                <button id="submitCode" class="btn-primary">
+                    <i class="fas fa-check"></i> تفعيل الكود
+                </button>
+                <button id="cancelCode" class="btn-secondary">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+            <div class="code-hint">
+                <i class="fas fa-info-circle"></i>
+                <span>يمكنك الحصول على الأكواد من المعلم محمد فواد أو من المسابقات الخاصة بالصف</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الإشعارات -->
+    <div class="notifications-modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="notifications-header">
+                <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                <button class="close-modal" id="closeNotifications">&times;</button>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <!-- سيتم تحميل الإشعارات هنا -->
+                <div class="notification-item unread">
+                    <div class="notification-icon info">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">حصص جديدة متاحة</div>
+                        <div class="notification-message">تم إضافة 3 حصص جديدة في الرياضيات</div>
+                        <div class="notification-time">منذ ساعة</div>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">تهانينا! لقد ربحت 50 نقطة</div>
+                        <div class="notification-message">لقد كسبت 50 نقطة لمشاهدتك 5 حصص هذا الأسبوع</div>
+                        <div class="notification-time">منذ يومين</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">تذكير: حصة قادمة</div>
+                        <div class="notification-message">حصة الهندسة الفراغية تبدأ غداً الساعة 4 مساءً</div>
+                        <div class="notification-time">منذ 3 أيام</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة تأكيد الشراء -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-shopping-cart"></i> تأكيد الشراء</h3>
+            <p id="confirmMessage">هل تريد شراء هذه الحصة؟</p>
+            <div class="confirm-details" id="confirmDetails">
+                <!-- تفاصيل الشراء -->
+            </div>
+            <div class="modal-buttons">
+                <button id="confirmPurchase" class="btn-primary">
+                    <i class="fas fa-check"></i> نعم، تأكيد الشراء
+                </button>
+                <button id="cancelPurchase" class="btn-secondary">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video.js Library -->
+    <script src="https://vjs.zencdn.net/7.20.3/video.min.js"></script>
+    
+    <!-- Chart.js for statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="../JAVA SCRIPT/student.js"></script>
+</body>
+</html>

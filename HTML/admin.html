@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - النظام التعليمي Flex</title>
+    <link rel="stylesheet" href="../CSS/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="logo">النظام التعليمي <span class="logo-highlight">Flex</span></h1>
+            </div>
+            <div class="header-right">
+                <div class="admin-profile">
+                    <img src="data:image/jpeg;base64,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" alt="صورة المشرف" class="profile-img">
+             
+                   
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content-wrapper">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar" id="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active">
+                            <a href="#">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>الإحصائيات</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-users"></i>
+                                <span>الطلاب</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-user-plus"></i>
+                                <span>طلبات التسجيل</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-video"></i>
+                                <span>رفع فيديو</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-list"></i>
+                                <span>قائمة الفيديوهات</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-trophy"></i>
+                                <span>التصنيف</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-cog"></i>
+                                <span>إعدادات الموقع</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-main" id="mainContent">
+                <!-- محتوى الصفحة الرئيسي سيتم تحميله هنا ديناميكياً -->
+                <div class="page-header">
+                    <h2>مرحباً بعودتك!</h2>
+                    <p>إدارة النظام التعليمي Flex</p>
+                </div>
+
+                <!-- محتوى الإحصائيات -->
+                <section class="stats-section">
+                    <h3 class="section-title">الإحصائيات العامة</h3>
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>إجمالي الفيديوهات</h4>
+                                <p class="stat-number">247</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>إجمالي الطلاب</h4>
+                                <p class="stat-number">1,243</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>إجمالي المشاهدات</h4>
+                                <p class="stat-number">12,847</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>طلبات التسجيل</h4>
+                                <p class="stat-number">24</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- محتوى إضافي -->
+                <section class="content-section">
+                    <h3 class="section-title">النشاط الأخير</h3>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <i class="fas fa-user-circle activity-icon"></i>
+                            <div class="activity-content">
+                                <p>طالب جديد "أحمد محمد" قام بالتسجيل</p>
+                                <span class="activity-time">منذ 10 دقائق</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-video activity-icon"></i>
+                            <div class="activity-content">
+                                <p>تم رفع فيديو جديد "الرياضيات - الجبر"</p>
+                                <span class="activity-time">منذ ساعة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-chart-line activity-icon"></i>
+                            <div class="activity-content">
+                                <p>زيادة في عدد المشاهدات بنسبة 15% هذا الأسبوع</p>
+                                <span class="activity-time">منذ يومين</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-bottom-nav" id="mobileNav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-bar"></i>
+                <span>الإحصائيات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="students">
+                <i class="fas fa-users"></i>
+                <span>الطلاب</span>
+            </a>
+            <a href="#" class="nav-item" data-page="registration">
+                <i class="fas fa-user-plus"></i>
+                <span>طلبات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="upload">
+                <i class="fas fa-video"></i>
+                <span>فيديو</span>
+            </a>
+            <a href="#" class="nav-item" data-page="videos">
+                <i class="fas fa-list"></i>
+                <span>الفيديوهات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>إعدادات</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Modal لتوليد الكود -->
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-code"></i> توليد كود الدخول</h3>
+                <button class="modal-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-info">
+                    <img src="" alt="صورة الفيديو" id="modalVideoThumb" class="modal-thumbnail">
+                    <div>
+                        <h4 id="modalVideoTitle"></h4>
+                        <p id="modalVideoDesc"></p>
+                    </div>
+                </div>
+                <div class="code-options">
+                    <div class="form-group">
+                        <label for="codeType">
+                            <i class="fas fa-cog"></i>
+                            نوع الكود
+                        </label>
+                        <select id="codeType">
+                            <option value="single">كود واحد</option>
+                            <option value="multiple">كودات متعددة</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="quantityField" style="display: none;">
+                        <label for="codeQuantity">
+                            <i class="fas fa-hashtag"></i>
+                            عدد الكودات
+                        </label>
+                        <input type="number" id="codeQuantity" min="1" max="100" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="codeExpiry">
+                            <i class="fas fa-calendar-alt"></i>
+                            صلاحية الكود
+                        </label>
+                        <select id="codeExpiry">
+                            <option value="1">يوم واحد</option>
+                            <option value="7">أسبوع</option>
+                            <option value="30">شهر</option>
+                            <option value="90">3 أشهر</option>
+                            <option value="365">سنة</option>
+                            <option value="0">غير محدود</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="generated-codes" id="generatedCodes" style="display: none;">
+                    <h4><i class="fas fa-key"></i> الكودات المولدة</h4>
+                    <div class="codes-list" id="codesList"></div>
+                    <button class="btn-secondary copy-all-codes">
+                        <i class="fas fa-copy"></i> نسخ جميع الكودات
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">إلغاء</button>
+                <button class="btn-primary" id="generateCodesBtn">
+                    <i class="fas fa-magic"></i> توليد الكود
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal تأكيد الحذف -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-trash-alt"></i> تأكيد الحذف</h3>
+                <button class="modal-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>هل أنت متأكد من حذف هذا الفيديو؟</h4>
+                    <p>هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الفيديو وبياناته نهائياً.</p>
+                </div>
+                <div class="video-to-delete">
+                    <img src="" alt="صورة الفيديو" id="deleteVideoThumb" class="modal-thumbnail">
+                    <div>
+                        <h4 id="deleteVideoTitle"></h4>
+                        <p id="deleteVideoInfo"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">إلغاء</button>
+                <button class="btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash"></i> نعم، احذف الفيديو
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal تشغيل الفيديو -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content video-modal">
+            <div class="modal-header">
+                <h3 id="videoModalTitle"></h3>
+                <button class="modal-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <video controls id="modalVideoPlayer" class="video-player">
+                    <source src="" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+                <div class="video-info-modal">
+                    <p id="videoModalDesc"></p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-graduation-cap"></i> <span id="videoModalGrade"></span></span>
+                        <span><i class="fas fa-eye"></i> <span id="videoModalViews">0</span> مشاهدة</span>
+                        <span><i class="fas fa-calendar"></i> <span id="videoModalDate"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal إعدادات الطالب -->
+    <div class="modal" id="studentSettingsModal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-cog"></i> إعدادات الطالب</h3>
+                <button class="modal-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="account">
+                        <i class="fas fa-user-circle"></i> معلومات الحساب
+                    </button>
+                    <button class="settings-tab" data-tab="password">
+                        <i class="fas fa-key"></i> تغيير كلمة المرور
+                    </button>
+                    <button class="settings-tab" data-tab="actions">
+                        <i class="fas fa-exclamation-triangle"></i> إجراءات
+                    </button>
+                </div>
+                
+                <div class="settings-content">
+                    <div class="settings-section active" id="accountSection">
+                        <div class="account-info" id="accountInfoContent">
+                            <!-- سيتم تعبئته ديناميكياً -->
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section" id="passwordSection">
+                        <div class="form-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span>يجب أن تكون كلمة المرور الجديدة قوية وتحتوي على 8 أحرف على الأقل</span>
+                        </div>
+                        <form id="changePasswordForm" class="password-form">
+                            <div class="form-group">
+                                <label for="newPassword">
+                                    <i class="fas fa-lock"></i> كلمة المرور الجديدة
+                                </label>
+                                <input type="password" id="newPassword" required minlength="8">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">
+                                    <i class="fas fa-lock"></i> تأكيد كلمة المرور
+                                </label>
+                                <input type="password" id="confirmPassword" required minlength="8">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save"></i> حفظ التغييرات
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="settings-section" id="actionsSection">
+                        <div class="danger-actions">
+                            <div class="danger-section">
+                                <div class="danger-title">
+                                    <i class="fas fa-ban"></i> حظر الحساب
+                                </div>
+                                <p class="danger-description">
+                                    سيتم منع الطالب من الدخول إلى حسابه حتى تقوم بإلغاء الحظر.
+                                </p>
+                                <button class="danger-btn" id="banStudentBtn">
+                                    <i class="fas fa-ban"></i> حظر الحساب
+                                </button>
+                            </div>
+                            
+                            <div class="danger-section">
+                                <div class="danger-title">
+                                    <i class="fas fa-unlock"></i> إلغاء الحظر
+                                </div>
+                                <p class="danger-description">
+                                    إعادة تفعيل حساب الطالب للدخول إلى النظام.
+                                </p>
+                                <button class="danger-btn" id="unbanStudentBtn" style="display: none;">
+                                    <i class="fas fa-unlock"></i> إلغاء الحظر
+                                </button>
+                            </div>
+                            
+                            <div class="danger-section">
+                                <div class="danger-title">
+                                    <i class="fas fa-trash-alt"></i> حذف الحساب
+                                </div>
+                                <p class="danger-description">
+                                    <strong>تحذير:</strong> هذا الإجراء لا يمكن التراجع عنه.
+                                </p>
+                                <button class="danger-btn" id="deleteStudentBtn">
+                                    <i class="fas fa-trash"></i> حذف الحساب
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal تأكيد الإجراءات -->
+    <div class="modal" id="confirmActionModal">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h3 id="confirmTitle">تأكيد الإجراء</h3>
+                <button class="modal-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirm-icon">
+                    <i class="fas fa-exclamation-triangle" id="confirmIcon"></i>
+                </div>
+                <div class="confirm-message">
+                    <h4 id="confirmMessage">هل أنت متأكد؟</h4>
+                    <p id="confirmDetails">هذا الإجراء لا يمكن التراجع عنه</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="confirm-actions">
+                    <button class="btn-secondary close-modal">إلغاء</button>
+                    <button class="btn-danger" id="proceedAction">متابعة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JAVA SCRIPT/admin.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة FLEX التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="image/icon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="image/icon.ico">
+    <link rel="stylesheet" href="/css/index.css">
+    <script src="/js/index.js" defer></script>
+    <meta name="description" content="منصة FLEX التعليمية - منصة عربية متكاملة للتعلم الإلكتروني">
+    <meta name="keywords" content="تعليم, منصة تعليمية, FLEX, تعلم إلكتروني, دورات, كورسات">
+    <meta name="author" content="منصة FLEX التعليمية">
+    <link rel="icon" type="image/x-icon" href="image/icon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="image/icon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="image/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="image/icon-64x64.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="image/icon-180x180.png">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <div class="logo-circle">
+                    <span class="logo-text">Flex</span>
+                </div>
+                <h1 class="loading-title">منصة <span>Flex</span> التعليمية</h1>
+                <p class="loading-subtitle">جاري تحميل أفضل تجربة تعليمية...</p>
+            </div>
+            
+            <div class="loading-content">
+                <div class="loading-spinner">
+                    <div class="spinner-circle"></div>
+                    <div class="spinner-circle"></div>
+                    <div class="spinner-circle"></div>
+                    <div class="spinner-circle"></div>
+                </div>
+                
+                <div class="loading-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span class="progress-text">جاري تحميل المحتوى...</span>
+                        <span class="progress-percent">0%</span>
+                    </div>
+                </div>
+                
+                <div class="loading-details">
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تحميل الأنماط...</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تحميل الخطوط...</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تحميل الصور...</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تحميل النصوص...</span>
+                    </div>
+                </div>
+                
+                <div class="loading-tips">
+                    <p class="tip-text" id="tipText">جاري تحضير المحتوى التعليمي...</p>
+                    <div class="tips-dots">
+                        <span class="tip-dot active"></span>
+                        <span class="tip-dot"></span>
+                        <span class="tip-dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <h1><span>Flex</span> منصة</h1>
+                </div>
+                
+                <button class="hamburger-menu" aria-label="قائمة التنقل">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="nav-link">الرئيسية</a></li>
+                        <li><a href="#about" class="nav-link">عن المنصة</a></li>
+                        <li><a href="#teacher" class="nav-link">المعلم</a></li>
+                        <li><a href="#how-to-use" class="nav-link">كيفية الاستخدام</a></li>
+                        <li><a href="login.html" class="btn-login nav-link">تسجيل الدخول</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="login.html" class="btn-login-mobile">تسجيل الدخول</a>
+            </div>
+            
+            <div class="mobile-menu">
+                <ul class="mobile-nav-links">
+                    <li><a href="#home" class="mobile-nav-link">الرئيسية</a></li>
+                    <li><a href="#about" class="mobile-nav-link">عن المنصة</a></li>
+                    <li><a href="#teacher" class="mobile-nav-link">المعلم</a></li>
+                    <li><a href="#how-to-use" class="mobile-nav-link">كيفية الاستخدام</a></li>
+                </ul>
+            </div>
+            
+        </header>
+
+        <section class="hero fade-in" id="home">
+            <div class="container hero-container">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="منصة تعليمية" loading="lazy" class="lazy-image">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <h2 class="hero-title">مرحباً بكم في منصة <span>Flex</span></h2>
+                    <p class="hero-description">منصة تعليمية متكاملة تهدف إلى تطوير مهارات الطلاب وتقديم محتوى تعليمي متميز بواسطة أفضل المعلمين المتخصصين.</p>
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn-primary btn-animated">تعرف أكثر</a>
+                        <a href="#how-to-use" class="btn-secondary btn-animated">ابدأ الآن</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-number">5,000+</span>
+                            <span class="stat-label">طالب مسجل</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-book"></i>
+                            <span class="stat-number">120+</span>
+                            <span class="stat-label">دورة تعليمية</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">رضى الطلاب</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about fade-in" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">نبذة عن <span>منصتنا</span></h2>
+                    <p class="section-subtitle">تعرف على رؤيتنا ورسالتنا وقيمنا التي تجعل منصة Flex الخيار الأمثل للتعلم</p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="about-intro">
+                            <h3 class="about-subtitle">منصة <span class="highlight">Flex</span> هي بيئة تعليمية تفاعلية</h3>
+                            <p class="intro-text">نهدف إلى تقديم تجربة تعلم فريدة ومتكاملة للطلاب في مختلف المراحل الدراسية. نؤمن بأن التعليم الجيد هو أساس بناء المستقبل.</p>
+                        </div>
+                        
+                        <div class="text-sections">
+                            <div class="text-section vision-section">
+                                <div class="section-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <h4 class="section-heading">رؤيتنا</h4>
+                                <p class="section-text">أن نكون المنصة التعليمية الرائدة في الوطن العربي، التي تقدم تعليمًا متميزًا يساهم في بناء جيل واعي وقادر على مواجهة تحديات المستقبل.</p>
+                            </div>
+                            
+                            <div class="text-section mission-section">
+                                <div class="section-icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <h4 class="section-heading">رسالتنا</h4>
+                                <p class="section-text">توفير محتوى تعليمي متميز بجودة عالية، مع توفير بيئة تفاعلية تحفز الطلاب على التعلم الذاتي وتنمية مهاراتهم بشكل مستمر.</p>
+                            </div>
+                            
+                            <div class="text-section values-section">
+                                <div class="section-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h4 class="section-heading">قيمنا</h4>
+                                <div class="values-list">
+                                    <div class="value-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>الجودة والتميز</span>
+                                    </div>
+                                    <div class="value-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>الابتكار والتطوير</span>
+                                    </div>
+                                    <div class="value-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>الموثوقية والشفافية</span>
+                                    </div>
+                                    <div class="value-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>التركيز على الطالب</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image">
+                        <div class="image-frame">
+                            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="التعلم الإلكتروني" loading="lazy" class="lazy-image">
+                            <div class="floating-card card-1">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>معلمون معتمدون</span>
+                            </div>
+                            <div class="floating-card card-2">
+                                <i class="fas fa-award"></i>
+                                <span>شهادات معتمدة</span>
+                            </div>
+                            <div class="floating-card card-3">
+                                <i class="fas fa-clock"></i>
+                                <span>24/7 دعم فني</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="features-grid">
+                    <h3 class="features-title">مميزات المنصة</h3>
+                    <div class="features">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="feature-title">محتوى تعليمي متميز</h4>
+                            <p class="feature-desc">مناهج دراسية معدة بعناية ومنظمة حسب المستويات التعليمية</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h4 class="feature-title">معلمون متخصصون</h4>
+                            <p class="feature-desc">فريق من المعلمين ذوي الخبرة والكفاءة في مختلف التخصصات</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 class="feature-title">متابعة وتقييم مستمر</h4>
+                            <p class="feature-desc">نظام متكامل لمتابعة التقدم وتقييم الأداء بشكل دوري</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h4 class="feature-title">شروحات فيديو عالية الجودة</h4>
+                            <p class="feature-desc">دروس مصورة بجودة عالية مع إمكانية المشاهدة في أي وقت</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <h4 class="feature-title">تمارين وتطبيقات عملية</h4>
+                            <p class="feature-desc">تمارين تفاعلية وأنشطة تطبيقية لتعزيز الفهم والاستيعاب</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h4 class="feature-title">دعم فني متواصل</h4>
+                            <p class="feature-desc">فريق دعم فني على مدار الساعة للإجابة على استفساراتكم</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="teacher fade-in" id="teacher">
+            <div class="container">
+                <h2 class="section-title">معلم <span>المنصة</span></h2>
+                <div class="teacher-profile">
+                    <div class="teacher-image">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="المعلم محمد فواد" loading="lazy" class="lazy-image">
+                        <div class="teacher-badge">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>معلم معتمد</span>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>مستر محمد فواد</h3>
+                        <p class="teacher-title">مدرس لغة إنجليزية ثانوي</p>
+                        
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-language"></i>
+                                <div>
+                                    <h4>اللغة المتخصص فيها</h4>
+                                    <p>اللغة الإنجليزية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <div>
+                                    <h4>التخصص</h4>
+                                    <p>مدرس لغة إنجليزية للمرحلة الثانوية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <div>
+                                    <h4>سنوات الخبرة</h4>
+                                    <p>12 سنة في تدريس اللغة الإنجليزية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <h4>الطلاب</h4>
+                                    <p>أكثر من 2500 طالب مستفيد</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="teacher-quote">
+                            <p>"رسالتي هي تبسيط اللغة الإنجليزية وجعلها ممتعة للطلاب، لأن التعليم الجيد هو الذي يبقى معك مدى الحياة"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use fade-in" id="how-to-use">
+            <div class="container">
+                <h2 class="section-title">كيفية استخدام <span>المنصة</span></h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-user-plus step-icon"></i>
+                        <h3>إنشاء حساب</h3>
+                        <p>قم بإنشاء حساب شخصي على المنصة باستخدام بريدك الإلكتروني</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-book-open step-icon"></i>
+                        <h3>اختيار الدورة</h3>
+                        <p>اختر الدورة التعليمية المناسبة لمستواك وأهدافك التعليمية</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-video step-icon"></i>
+                        <h3>مشاهدة الدروس</h3>
+                        <p>تابع الدروس المصورة عالية الجودة في الوقت المناسب لك</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <i class="fas fa-tasks step-icon"></i>
+                        <h3>حل التمارين</h3>
+                        <p>قم بحل التمارين التفاعلية وتقييم مستواك بعد كل درس</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>منصة <span>Flex</span></h3>
+                        <p>منصة تعليمية رائدة تهدف إلى تقديم أفضل تجربة تعلم للطلاب في الوطن العربي من خلال معلمين متميزين ومحتوى تعليمي عالي الجودة.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>معلومات التواصل</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                        <p><i class="fas fa-phone"></i> 01553111462</p>
+                        <p><i class="fas fa-envelope"></i> info@flex-platform.com</p>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>روابط سريعة</h3>
+                        <ul>
+                            <li><a href="#home">الرئيسية</a></li>
+                            <li><a href="#about">عن المنصة</a></li>
+                            <li><a href="#teacher">المعلم</a></li>
+                            <li><a href="#how-to-use">كيفية الاستخدام</a></li>
+                            <li><a href="login.html">تسجيل الدخول</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>جميع الحقوق محفوظة &copy; منصة Flex التعليمية 2025</p>
+                    <p>تصميم وتطوير فريق Flex التعليمي</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <link rel="stylesheet" href="../CSS/index.css">
+    <script src="../JAVA SCRIPT/Index.js" defer></script>
+</body>
+</html>
